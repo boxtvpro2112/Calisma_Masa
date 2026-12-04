@@ -274,7 +274,8 @@ private fun renderPdf(activity: MainActivity, uri: Uri): List<Bitmap> {
     return pages
 }
 
-private fun exportPdf(activity: MainActivity, source: Uri, target: Uri, marks: List<PdfMark>, removed: Set<Int>): Boolean = try {
+private fun exportPdf(activity: MainActivity, source: Uri, target: Uri, marks: List<PdfMark>, removed: Set<Int>): Boolean {
+    return try {
     val fd = activity.contentResolver.openFileDescriptor(source, "r") ?: return false
     val document = PdfDocument()
     fd.use { pfd -> PdfRenderer(pfd).use { renderer ->
@@ -311,3 +312,4 @@ private fun exportPdf(activity: MainActivity, source: Uri, target: Uri, marks: L
     document.close()
     true
 } catch (_: Exception) { false }
+}
