@@ -24,11 +24,13 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: DosyaGozdesi.zip dosyasını çıkart
+      - name: Proje ZIP arşivini güncelle ve çıkart
         shell: bash
         run: |
           set -euo pipefail
-          test -f DosyaGozdesi.zip
+          test -f DosyaGozdesi/settings.gradle.kts
+          rm -f DosyaGozdesi.zip
+          zip -qr DosyaGozdesi.zip DosyaGozdesi
           mkdir -p extracted
           unzip -q DosyaGozdesi.zip -d extracted
           test -f extracted/DosyaGozdesi/settings.gradle.kts
