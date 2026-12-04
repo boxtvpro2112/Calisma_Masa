@@ -1,4 +1,4 @@
-name: Dosya Gözdesi Android APK
+name: Dosya Gözdesi APK Derle
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Kaynak kodu al
+      - name: Depoyu indir
         uses: actions/checkout@v4
 
       - name: Java 17 kur
@@ -24,22 +24,23 @@ jobs:
         with:
           gradle-version: '8.9'
 
-      - name: APK derle
-        run: gradle -p DosyaGozdesi :app:assembleDebug --stacktrace
+      - name: DosyaGozdesi.zip dosyasını çıkart
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f DosyaGozdesi.zip
+          mkdir -p extracted
+          unzip -q DosyaGozdesi.zip -d extracted
+          test -f extracted/DosyaGozdesi/settings.gradle.kts
+          test -f extracted/DosyaGozdesi/app/build.gradle.kts
 
-      - name: Kaynak ZIP oluştur
-        run: zip -qr DosyaGozdesi.zip DosyaGozdesi
+      - name: APK oluştur
+        run: gradle -p extracted/DosyaGozdesi :app:assembleDebug --stacktrace
 
-      - name: APK yükle
+      - name: APK dosyasını yükle
         uses: actions/upload-artifact@v4
         with:
           name: dosya-gozdesi-debug-apk
-          path: DosyaGozdesi/app/build/outputs/apk/debug/app-debug.apk
+          path: extracted/DosyaGozdesi/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
-
-      - name: Kaynak ZIP yükle
-        uses: actions/upload-artifact@v4
-        with:
-          name: dosya-gozdesi-source-zip
-          path: DosyaGozdesi.zip
-          if-no-files-found: error
+          retention-days: 14
