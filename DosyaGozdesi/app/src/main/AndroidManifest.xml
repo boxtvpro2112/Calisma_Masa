@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <application android:label="Dosya Gözdesi" android:allowBackup="true"
+    <application android:label="Dosya Gözdesi" android:icon="@drawable/ic_dosya_gozdesi" android:roundIcon="@drawable/ic_dosya_gozdesi" android:allowBackup="true"
         android:supportsRtl="true" android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
