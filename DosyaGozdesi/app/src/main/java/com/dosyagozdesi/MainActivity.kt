@@ -143,8 +143,7 @@ private fun DosyaGozdesi(activity: MainActivity) {
                     item {
                         Surface(shape = RoundedCornerShape(28.dp), color = Violet, modifier = Modifier.fillMaxWidth()) {
                             Column(Modifier.padding(22.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Text("Her dosya,
-tek bir yerde.", color = Color.White, fontSize = 29.sp, fontWeight = FontWeight.Black, lineHeight = 34.sp)
+                                Text("Her dosya,\\ntek bir yerde.", color = Color.White, fontSize = 29.sp, fontWeight = FontWeight.Black, lineHeight = 34.sp)
                                 Text("Belgelerini aç, incele ve düzenle.", color = Color.White.copy(alpha = .85f), fontSize = 14.sp)
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Icon(Icons.Default.FolderOpen, null, tint = Color.White)
